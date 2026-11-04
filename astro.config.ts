@@ -8,6 +8,7 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeAsciiSlug } from "./src/utils/rehypeAsciiSlug";
+import { rehypeOpenExternalLinksInNewTab } from "./src/utils/rehypeOpenExternalLinksInNewTab";
 import { SITE } from "./src/config";
 
 // https://astro.build/config
@@ -37,6 +38,7 @@ export default defineConfig({
       // Heading IDs (explicit `{#id}` wins, else transliterate Korean → ASCII)
       // + regenerate Table-of-contents `<details>` with matching anchor links.
       rehypeAsciiSlug,
+      [rehypeOpenExternalLinksInNewTab, { siteUrl: SITE.website }],
     ],
     shikiConfig: {
       // For more themes, visit https://shiki.style/themes

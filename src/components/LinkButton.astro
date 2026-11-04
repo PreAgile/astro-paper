@@ -1,11 +1,19 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { SITE } from "@/config";
+import { isExternalHref, NEW_TAB_REL_VALUES } from "@/utils/isExternalHref";
 
 type Props = { disabled?: boolean } & HTMLAttributes<"a">;
 
 const { disabled, class: className, ...attrs } = Astro.props;
 
 const Button = disabled ? "span" : "a";
+
+const opensInNewTab =
+  !disabled && typeof attrs.href === "string" && isExternalHref(attrs.href, SITE.website);
+const newTabAttrs = opensInNewTab
+  ? { target: "_blank", rel: NEW_TAB_REL_VALUES.join(" ") }
+  : {};
 ---
 
 <Button
@@ -15,6 +23,7 @@ const Button = disabled ? "span" : "a";
     { "hover:text-accent": !disabled },
     className,
   ]}
+  {...newTabAttrs}
   {...attrs}
 >
   <slot />

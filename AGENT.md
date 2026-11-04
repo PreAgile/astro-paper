@@ -566,6 +566,18 @@ description: |
 
 ---
 
+## External Links | 외부 링크는 새 탭으로 연다
+
+출처, 참고자료, 본문 속 외부 링크는 **모두 새 탭으로 연다.** 독자가 원문을 확인하러 나갔다가 글로 돌아오기 쉽게 하기 위해서다.
+
+- 글에서는 **일반 마크다운 링크**로 쓴다: `[README](https://github.com/...)`
+- 새 탭 처리는 `src/utils/rehypeOpenExternalLinksInNewTab.ts` 가 빌드 때 일괄로 한다. 사이트 주소(`SITE.website`)와 호스트가 다른 `http(s)://` 링크에 `target="_blank"` 와 `rel="noopener noreferrer"` 를 붙인다.
+- 본문에 `<a href="..." target="_blank">` 같은 HTML 링크를 직접 쓰지 않는다. 규칙이 글마다 흩어지고, 마크다운 원문 내보내기(`export:posts`)에서도 읽기 어려워진다.
+- 같은 블로그의 글(`/posts/...`, `/en/posts/...`)과 같은 글 안의 절 링크(`#...`)는 같은 탭에서 연다. 플러그인이 건드리지 않는다.
+- 페이지 틀(`.astro`)의 링크는 마크다운 파이프라인을 거치지 않는다. 그래서 외부 링크는 `LinkButton` 컴포넌트로 만든다. `LinkButton` 이 같은 판정 함수(`src/utils/isExternalHref.ts`)로 새 탭 속성을 붙인다. 공유 버튼과 소셜 링크가 이 방식이다. `LinkButton` 을 쓸 수 없는 곳에서만 `target="_blank" rel="noopener noreferrer"` 를 직접 붙인다.
+
+---
+
 ## References & Source Verification | 참고자료와 출처 검증 원칙
 
 > **글을 쓸 때마다, 인용하는 모든 사실을 *원전에서 직접* 확인한다.** 블로그/AI 답변에 등장한 사실은 출발점이지 결론이 아니다. 단정형으로 본문에 박기 전에 반드시 아래 검증 절차를 거친다.
