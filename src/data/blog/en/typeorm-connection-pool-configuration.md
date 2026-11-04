@@ -34,7 +34,7 @@ In this article, I'll share how to apply Commons DBCP concepts to TypeORM and my
 
 ### 1.1. About the cmong-be Service
 
-cmong-be is a **multi-platform review management backend service**. It integrates review data from multiple platforms like Baemin and Coupang Eats, providing AI-powered automated response functionality.
+cmong-be is a **multi-platform review management backend service**. It integrates review data from multiple platforms such as Platform B and Platform C, providing AI-powered automated response functionality.
 
 **Tech Stack:**
 - NestJS 10.4.11
