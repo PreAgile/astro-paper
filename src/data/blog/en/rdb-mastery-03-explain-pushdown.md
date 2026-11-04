@@ -17,6 +17,7 @@ tags:
   - Performance
   - Backend
   - Database
+translationKey: rdb-mastery-03-explain-pushdown
 ---
 
 ## Table of contents
@@ -974,7 +975,7 @@ This post is **RDB Mastery Series #3 — the flagship**. The **optimizer's perce
 
 Companion single posts:
 - [MySQL No-Offset Cursor Pagination](/en/posts/mysql-no-offset-cursor-pagination/) — same measurements, **page-level operational prescription** (cursor standard / token encoding / PR gate)
-- [B+tree Index and Page Split: UUID Kills INSERTs](/en/posts/mysql-btree-index-page-split-deep-dive/) — INSERT side
+- [B+tree Index and Page Split: UUID Kills INSERTs](/posts/mysql-btree-index-page-split-deep-dive/) (in Korean) — INSERT side
 
 ---
 

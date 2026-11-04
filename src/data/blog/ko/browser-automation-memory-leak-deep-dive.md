@@ -12,6 +12,7 @@ tags:
   - Production
   - Debugging
 description: "50개의 Firefox 브라우저를 동시에 관리하는 자동화 시스템에서 발견한 메모리 누수. Promise.race와 finally 블록이 만든 이중 정리 문제, 그리고 이를 해결하기까지의 탐구 과정을 기록합니다."
+translationKey: browser-automation-memory-leak-deep-dive
 ---
 
 ## 목차

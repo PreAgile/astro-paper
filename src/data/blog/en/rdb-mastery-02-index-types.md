@@ -18,6 +18,7 @@ tags:
   - Performance
   - Backend
   - Database
+translationKey: rdb-mastery-02-index-types
 ---
 
 ## Table of contents
@@ -795,7 +796,7 @@ Companion posts:
 
 - [RDB Mastery #1 — InnoDB Index Internals](/en/posts/rdb-mastery-01-innodb-index-internals/) (the **structural** view this post recaps in Section 2 / Section 3 / Section 5)
 - [MySQL No-Offset Cursor Pagination](/en/posts/mysql-no-offset-cursor-pagination/) (a cursor application of Section 3's leftmost prefix)
-- [Understanding MySQL InnoDB Architecture](/en/posts/mysql-innodb-architecture-deep-dive/) (this post on **index types** / that post on **buffer pool / log / undo**)
+- [Understanding MySQL InnoDB Architecture](/posts/mysql-innodb-architecture-deep-dive/) (in Korean) (this post on **index types** / that post on **buffer pool / log / undo**)
 
 ---
 

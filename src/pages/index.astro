@@ -26,7 +26,6 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
   alternateLinks={[
     { lang: "ko", href: new URL("/", SITE.website).href },
     { lang: "en", href: new URL("/en/", SITE.website).href },
-    { lang: "x-default", href: new URL("/", SITE.website).href },
   ]}
 >
   <Header />

@@ -15,6 +15,7 @@ tags:
   - EXPLAIN
   - Backend
   - Database
+translationKey: mysql-no-offset-cursor-pagination
 ---
 
 ## Table of contents

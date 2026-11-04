@@ -13,6 +13,7 @@ tags:
   - Performance
   - Backend
 description: "PersistenceContext 가 Identity Map 패턴 (Fowler PoEAA) 위에 어떻게 작동하는지, ActionQueue 4종이 SQL 발행 순서를 어떻게 결정하는지, AutoFlush 가 query 직전에 무엇을 보고 flush 하는지, dirty checking 이 reflection 과 bytecode enhancement 두 방식에서 얼마나 비용이 다른지 — Hibernate 6 의 DefaultFlushEventListener 부터 카카오페이의 readOnly + set_option QPS 58% 감소 회고까지, 1차 캐시와 트랜잭션 라이프사이클을 line 단위로 분해한 기록입니다. JPA 5 ways 측정 (raw JDBC 0.74 / JPA 0.99~1.95 ms) 의 +0.4ms baseline 비용이 어디서 오는지, 그리고 그 비용을 줄이기 위한 readOnly 의 *3단 효과* (Hibernate flush mode + Spring tx 마커 + MySQL Com_set_option 감소) 를 라인 단위로 풀어봅니다."
+translationKey: jpa-spring-mastery-01-persistence-context-flush
 ---
 
 ## Table of contents
@@ -636,7 +637,7 @@ raw JDBC (0.74) 와 JPA 변종 (0.86~0.99) 의 차이 = *약 +0.4ms*.
 
 ### 8.3 method name 추론의 *p99 8.5ms* 함정
 
-[W3 측정 1차](file:///Users/meyonsoo/Desktop/lemong/project/cj/commerce-comment-platform-be/docs/learning-notes/W3-jpa-vs-jdbc.md) 에서 method name 추론의 p99 가 *8.496ms* 로 측정. 워밍업 후에도 p99 8.5ms — 다른 변종의 *5x* 이상.
+W3 측정 1차 에서 method name 추론의 p99 가 *8.496ms* 로 측정. 워밍업 후에도 p99 8.5ms — 다른 변종의 *5x* 이상.
 
 원인 추정:
 - method 이름 파서 — `findTop20ByStateOrderByCreatedAtDesc` → 키워드 파싱
@@ -734,10 +735,10 @@ raw JDBC (0.74) 와 JPA 변종 (0.86~0.99) 의 차이 = *약 +0.4ms*.
 
 ### 본인 측정 자산
 
-- W3 EXP — [raw JDBC vs JPA 5 ways latency 비교](file:///Users/meyonsoo/Desktop/lemong/project/cj/commerce-comment-platform-be/docs/learning-notes/W3-jpa-vs-jdbc.md)
-- 본 시리즈 글 7 — [Spring AOP self-invocation @Transactional 프록시](file:///Users/meyonsoo/Desktop/lemong/project/cj/blog/src/data/blog/ko/jpa-spring-mastery-07-aop-self-invocation.md)
-- 본 시리즈 글 8 — [트랜잭션 분리 Saga / Outbox / REQUIRES_NEW](file:///Users/meyonsoo/Desktop/lemong/project/cj/blog/src/data/blog/ko/jpa-spring-mastery-08-tx-split-saga-outbox.md)
-- 단일 글 — [MySQL 크레딧 차감 락 4종 비교](file:///Users/meyonsoo/Desktop/lemong/project/cj/blog/src/data/blog/ko/mysql-credit-concurrency-lock-comparison.md)
+- W3 EXP — raw JDBC vs JPA 5 ways latency 비교
+- 본 시리즈 글 7 — [Spring AOP self-invocation @Transactional 프록시](/posts/jpa-spring-mastery-07-aop-self-invocation/)
+- 본 시리즈 글 8 — [트랜잭션 분리 Saga / Outbox / REQUIRES_NEW](/posts/jpa-spring-mastery-08-tx-split-saga-outbox/)
+- 단일 글 — [MySQL 크레딧 차감 락 4종 비교](/posts/mysql-credit-concurrency-lock-comparison/)
 
 ### 향후 보강 (W4 EXP-13 측정 후)
 

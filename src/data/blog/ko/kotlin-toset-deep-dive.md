@@ -11,6 +11,7 @@ tags:
   - JVM
   - Memory
 description: "Kotlin의 toSet() 메서드를 JVM 메모리 모델부터 프로덕션 환경까지 깊이 있게 분석합니다. 표준 라이브러리의 설계 결정, 메모리 오버헤드, GC 영향, 그리고 대규모 트래픽 환경에서의 실전 가이드를 다룹니다."
+translationKey: kotlin-toset-deep-dive
 ---
 
 ## 목차

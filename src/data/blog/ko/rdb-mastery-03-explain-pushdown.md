@@ -17,6 +17,7 @@ tags:
   - Performance
   - Backend
   - Database
+translationKey: rdb-mastery-03-explain-pushdown
 ---
 
 ## Table of contents

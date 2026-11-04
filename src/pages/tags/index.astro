@@ -7,7 +7,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import getUniqueTags from "@/utils/getUniqueTags";
 import { SITE } from "@/config";
-import { t } from "@/i18n/utils";
+import { bothLocaleAlternates, t } from "@/i18n/utils";
 
 const locale = "ko";
 const posts = await getCollection("blog", ({ id }) => id.startsWith("ko/"));
@@ -15,7 +15,7 @@ const posts = await getCollection("blog", ({ id }) => id.startsWith("ko/"));
 let tags = getUniqueTags(posts);
 ---
 
-<Layout title={`${t(locale, "nav.tags")} | ${SITE.title}`}>
+<Layout title={`${t(locale, "nav.tags")} | ${SITE.title}`} alternateLinks={bothLocaleAlternates("/tags/")}>
   <Header />
   <Main pageTitle={t(locale, "nav.tags")} pageDesc={t(locale, "tags.description")}>
     <ul class="flex flex-wrap gap-6">

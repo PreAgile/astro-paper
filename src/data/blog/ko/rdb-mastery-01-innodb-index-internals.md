@@ -17,6 +17,7 @@ tags:
   - Performance
   - Backend
   - Database
+translationKey: rdb-mastery-01-innodb-index-internals
 ---
 
 ## Table of contents

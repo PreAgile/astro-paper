@@ -12,6 +12,7 @@ tags:
   - kafka
   - JVM Java Mastery
 description: "A deep dive into how forgetting to override hashCode() while implementing equals() caused duplicate payments. Includes Kafka TopicPartition analysis, HashMap internals, and code review checklists."
+translationKey: java-equals-hashcode-duplicate-payment-deep-dive
 ---
 
 ## Table of Contents
@@ -31,7 +32,7 @@ Honestly, I initially thought it was a network timeout issue. I assumed retries 
 It took me 4 hours to find the root cause. The reason I'm writing this is so that you can spot this problem in **4 minutes**, not 4 hours. And for those who, like me, were once confined to their own bubble, I'll also share how Apache Kafka developers prevented the same mistake.
 
 > This post is **Part 5 of the JVM/Java Mastery series**. Sister posts:
-> - [#1 — Diagnosing HikariCP pool exhaustion via Thread Dump](/posts/jvm-java-mastery-01-hikari-pool-thread-dump/)
+> - [#1 — Diagnosing HikariCP pool exhaustion via Thread Dump](/en/posts/jvm-java-mastery-01-hikari-pool-thread-dump/)
 > - (#2 Java concurrency primitives — coming soon)
 > - (#3 JVM memory layout — coming soon)
 >
@@ -1055,7 +1056,7 @@ Even with working equals/hashCode, sharing mutable objects across threads starts
 
 This post is **Part 5 of the JVM/Java Mastery series**.
 
-- [#1 — Diagnosing HikariCP pool exhaustion via Thread Dump](/posts/jvm-java-mastery-01-hikari-pool-thread-dump/) — series flagship, starts from the operational graph
+- [#1 — Diagnosing HikariCP pool exhaustion via Thread Dump](/en/posts/jvm-java-mastery-01-hikari-pool-thread-dump/) — series flagship, starts from the operational graph
 - (#2 Java concurrency — `synchronized` / `Lock` / `Atomic` / `LongAdder` — coming soon)
 - (#3 JVM memory layout — Heap / Metaspace / Direct Memory / Stack — coming soon)
 - (#4 GC algorithms — G1 / ZGC / Shenandoah / Parallel — coming soon)

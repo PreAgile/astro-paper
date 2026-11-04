@@ -16,6 +16,7 @@ tags:
   - Concurrency
   - Backend
   - Java
+translationKey: mysql-isolation-phantom-read
 ---
 
 ## Table of contents
@@ -745,7 +746,7 @@ WHERE trx_started < NOW() - INTERVAL 5 SECOND;
 | 롤백 가능성 | kill 후 자동 복구. application 의 retry 로직 동작 |
 | 사후 조치 | application 코드 추적 — **왜** 트랜잭션이 길었나. 외부 호출이 트랜잭션 안에 있나? OSIV?  |
 
-흔한 원인: **트랜잭션 안에서 외부 API 호출** ([자매글 — 트랜잭션-안-외부-호출 풀 고갈 측정](/blog/spring-transaction-external-api-pool-exhaustion) 의 정확히 그 패턴). RR 격리수준을 쓰면 풀 고갈에 **더해서** undo log 폭증까지 동시에 발생.
+흔한 원인: **트랜잭션 안에서 외부 API 호출** ([자매글 — 트랜잭션-안-외부-호출 풀 고갈 측정](/posts/spring-transaction-external-api-pool-exhaustion/) 의 정확히 그 패턴). RR 격리수준을 쓰면 풀 고갈에 **더해서** undo log 폭증까지 동시에 발생.
 
 ### 11.2 시나리오 2 — Write skew 발생 (RR 로 **못 막은** anomaly)
 

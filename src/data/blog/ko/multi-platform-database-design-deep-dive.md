@@ -11,6 +11,7 @@ tags:
   - observability
   - postgresql
 description: "새로운 외부 플랫폼 연동을 위한 전용 테이블 설계부터 EXPLAIN 기반 검증, 인덱스 최적화, 파티셔닝 전략까지 - 팀 규모와 트래픽을 고려한 DB 설계 경험기"
+translationKey: multi-platform-database-design-deep-dive
 ---
 
 ## Table of Contents

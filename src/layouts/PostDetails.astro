@@ -73,7 +73,7 @@ const translatedPosts = translationKey
       "blog",
       ({ data }) => !data.draft && data.translationKey === translationKey
     )
-  : [];
+  : [post];
 const alternateLinks = translatedPosts.map(({ id, filePath }) => {
   const lang = id.startsWith("en/") ? "en" : "ko";
   return {
@@ -81,10 +81,6 @@ const alternateLinks = translatedPosts.map(({ id, filePath }) => {
     href: getCanonicalPostUrl(id, filePath),
   };
 });
-const koreanAlternate = alternateLinks.find(({ lang }) => lang === "ko");
-if (koreanAlternate) {
-  alternateLinks.push({ lang: "x-default", href: koreanAlternate.href });
-}
 
 const layoutProps = {
   title: `${title} | ${SITE.title}`,

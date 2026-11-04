@@ -14,6 +14,7 @@ tags:
   - Eventually Consistent
   - Backend
 description: "The maxim *don't call external APIs inside a transaction* is well known; the *how* is rarely treated honestly. This article goes from PROPAGATION's seven semantics to 2PC (XA)'s limits, to Garcia-Molina's 1987 Sagas paper, Pat Helland's CIDR 2005 Data on the Outside, and Vogels's ACM Queue 2008 Eventually Consistent — then through Toss SLASH24's SAGA, 29CM and Ridi's Outbox in production — and lands on the EXP-09b 9-scenario measurement matrix (patterns A/B/C × OFF/DB_FAIL/EXT_FAIL). Payments to Saga, notifications to Outbox, cache only to plain split — academic + production + measurement, in three layers."
+translationKey: jpa-spring-mastery-08-tx-split-saga-outbox
 ---
 
 ## Table of contents
@@ -451,7 +452,7 @@ Design choices:
 
 ### 5.5 *Three* latencies — the finding from this measurement
 
-(Mirrors the [original measurement note](file:///Users/meyonsoo/Desktop/lemong/project/cj/commerce-comment-platform-be/docs/learning-notes/W1-exp09b.md), Section 5.4.)
+(Mirrors the original measurement note, Section 5.4.)
 
 C/OFF (the "happy path") decomposes into *three different metrics*:
 
@@ -801,6 +802,6 @@ This trap is *why Outbox is academically sound*. External calls inside `AFTER_CO
 
 ### Author's own measurements
 
-- W1 EXP-09 — [Pool exhaustion from external calls inside a transaction](file:///Users/meyonsoo/Desktop/lemong/project/cj/blog/src/data/blog/en/spring-transaction-external-api-pool-exhaustion.md)
-- W1 EXP-09b — [Pattern A/B/C 9-scenario matrix](file:///Users/meyonsoo/Desktop/lemong/project/cj/commerce-comment-platform-be/docs/learning-notes/W1-exp09b.md)
-- This series, Article 7 — [Spring AOP self-invocation @Transactional proxy](file:///Users/meyonsoo/Desktop/lemong/project/cj/blog/src/data/blog/en/jpa-spring-mastery-07-aop-self-invocation.md)
+- W1 EXP-09 — [Pool exhaustion from external calls inside a transaction](/en/posts/spring-transaction-external-api-pool-exhaustion/)
+- W1 EXP-09b — Pattern A/B/C 9-scenario matrix
+- This series, Article 7 — [Spring AOP self-invocation @Transactional proxy](/en/posts/jpa-spring-mastery-07-aop-self-invocation/)

@@ -14,6 +14,7 @@ tags:
   - Eventually Consistent
   - Backend
 description: "트랜잭션 안에서 외부 API 호출하지 마라 - 격언은 들어봤지만 어떻게 풀어야 하는지는 잘 다뤄지지 않습니다. 본 글은 PROPAGATION 7종의 정확한 의미부터 2PC (XA) 의 한계, Garcia-Molina 의 1987년 Sagas 논문, Pat Helland 의 CIDR 2005 Data on the Outside, Vogels 의 ACM Queue 2008 Eventually Consistent 까지 학술 기원을 짚고, 토스 SLASH24 SAGA, 29CM/리디 Outbox 한국 운영 사례를 거쳐, EXP-09b 9 시나리오 실측 매트릭스 - 패턴 A/B/C × OFF/DB_FAIL/EXT_FAIL - 로 검증한 기록입니다. 결제 도메인은 Saga, 알림은 Outbox, 캐시류만 단순 분리 - 이 매핑의 학술 + 운영 + 실측 3박자."
+translationKey: jpa-spring-mastery-08-tx-split-saga-outbox
 ---
 
 ## Table of contents
@@ -456,7 +457,7 @@ public void pollOutbox() {
 
 ### 5.5 *3 가지 latency* — 본 측정의 발견
 
-(이 부분은 [원 측정 기록](file:///Users/meyonsoo/Desktop/lemong/project/cj/commerce-comment-platform-be/docs/learning-notes/W1-exp09b.md) 의 5.4 절과 동일)
+(이 부분은 원 측정 기록 의 5.4 절과 동일)
 
 C/OFF (정상 시나리오) 의 latency 를 분해하면 *3가지가 다른 metric*:
 
@@ -808,6 +809,6 @@ TransactionSynchronizationManager.registerSynchronization(
 
 ### 본인 측정 자산
 
-- W1 EXP-09 — [트랜잭션 안 외부 API 호출 → 풀 고갈](file:///Users/meyonsoo/Desktop/lemong/project/cj/blog/src/data/blog/ko/spring-transaction-external-api-pool-exhaustion.md)
-- W1 EXP-09b — [패턴 A/B/C 9 시나리오 매트릭스](file:///Users/meyonsoo/Desktop/lemong/project/cj/commerce-comment-platform-be/docs/learning-notes/W1-exp09b.md)
-- 본 시리즈 글 7 — [Spring AOP self-invocation @Transactional 프록시](file:///Users/meyonsoo/Desktop/lemong/project/cj/blog/src/data/blog/ko/jpa-spring-mastery-07-aop-self-invocation.md)
+- W1 EXP-09 — [트랜잭션 안 외부 API 호출 → 풀 고갈](/posts/spring-transaction-external-api-pool-exhaustion/)
+- W1 EXP-09b — 패턴 A/B/C 9 시나리오 매트릭스
+- 본 시리즈 글 7 — [Spring AOP self-invocation @Transactional 프록시](/posts/jpa-spring-mastery-07-aop-self-invocation/)

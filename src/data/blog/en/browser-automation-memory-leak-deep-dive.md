@@ -12,6 +12,7 @@ tags:
   - Production
   - Debugging
 description: "A deep dive into debugging a memory leak in a production system managing 50 concurrent Firefox browsers. The story of how Promise.race and finally blocks created a double-cleanup bug, and the journey to fix it."
+translationKey: browser-automation-memory-leak-deep-dive
 ---
 
 ## Table of Contents

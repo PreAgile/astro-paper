@@ -7,7 +7,7 @@ import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
 import getPostsByGroupCondition from "@/utils/getPostsByGroupCondition";
 import { SITE } from "@/config";
-import { t } from "@/i18n/utils";
+import { bothLocaleAlternates, t } from "@/i18n/utils";
 
 const locale = "en";
 
@@ -36,7 +36,7 @@ const months = [
 ];
 ---
 
-<Layout title={`${t(locale, "nav.archives")} | ${SITE.title}`}>
+<Layout title={`${t(locale, "nav.archives")} | ${SITE.title}`} alternateLinks={bothLocaleAlternates("/archives/")}>
   <Header />
   <Main pageTitle={t(locale, "nav.archives")} pageDesc={t(locale, "archives.description")}>
     {

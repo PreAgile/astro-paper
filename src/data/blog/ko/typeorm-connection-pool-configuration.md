@@ -16,6 +16,7 @@ tags:
   - Backend
   - mysql2
   - Commons DBCP
+translationKey: typeorm-connection-pool-configuration
 ---
 
 ## Table of contents

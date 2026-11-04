@@ -5,13 +5,13 @@ import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import { SITE } from "@/config";
-import { t } from "@/i18n/utils";
+import { bothLocaleAlternates, t } from "@/i18n/utils";
 
 const locale = "en";
 const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/en";
 ---
 
-<Layout title={`${t(locale, "nav.search")} | ${SITE.title}`}>
+<Layout title={`${t(locale, "nav.search")} | ${SITE.title}`} alternateLinks={bothLocaleAlternates("/search/")}>
   <Header />
   <Main pageTitle={t(locale, "nav.search")} pageDesc="Search any article ...">
     <div id="pagefind-search" transition:persist data-backurl={backUrl}></div>

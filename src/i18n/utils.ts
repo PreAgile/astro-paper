@@ -1,5 +1,6 @@
 import ko from "./ko.json";
 import en from "./en.json";
+import { SITE } from "@/config";
 
 export const languages = {
   ko: "한국어",
@@ -58,29 +59,14 @@ export function getNestedTranslation(
   return typeof result === "string" ? result : path;
 }
 
-// 언어 전환 URL 생성
-export function getLocalizedUrl(url: URL, targetLocale: Locale): string {
-  const currentLocale = getLocaleFromUrl(url);
-  const pathname = url.pathname;
-
-  if (currentLocale === defaultLocale) {
-    // 현재 기본 언어(ko)인 경우
-    if (targetLocale === defaultLocale) {
-      return pathname;
-    }
-    // 다른 언어로 전환
-    return `/${targetLocale}${pathname}`;
-  } else {
-    // 현재 다른 언어(en)인 경우
-    const pathWithoutLocale = pathname.replace(`/${currentLocale}`, "") || "/";
-    if (targetLocale === defaultLocale) {
-      return pathWithoutLocale;
-    }
-    return `/${targetLocale}${pathWithoutLocale}`;
-  }
-}
-
 // 간단한 t() 함수 - 컴포넌트에서 사용
 export function t(locale: Locale, path: string): string {
   return getNestedTranslation(locale, path);
+}
+
+export function bothLocaleAlternates(koreanPath: string) {
+  return [
+    { lang: "ko", href: new URL(koreanPath, SITE.website).href },
+    { lang: "en", href: new URL(`/en${koreanPath}`, SITE.website).href },
+  ];
 }

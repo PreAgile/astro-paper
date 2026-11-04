@@ -19,6 +19,7 @@ tags:
   - Incident Response
   - Postmortem
   - SRE
+translationKey: jvm-java-mastery-01-hikari-pool-thread-dump
 ---
 
 ## Table of contents

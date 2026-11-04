@@ -13,6 +13,7 @@ tags:
   - kafka
   - JVM Java Mastery
 description: "equals()만 재정의하고 hashCode()를 빠뜨려 중복 결제 장애를 겪은 경험. Kafka TopicPartition 분석과 함께 HashMap 내부 동작부터 코드 리뷰 체크리스트까지."
+translationKey: java-equals-hashcode-duplicate-payment-deep-dive
 ---
 
 ## Table of Contents

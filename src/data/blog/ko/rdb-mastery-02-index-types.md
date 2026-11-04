@@ -18,6 +18,7 @@ tags:
   - Performance
   - Backend
   - Database
+translationKey: rdb-mastery-02-index-types
 ---
 
 ## Table of contents

@@ -16,6 +16,7 @@ tags:
   - Concurrency
   - Backend
   - Java
+translationKey: mysql-isolation-phantom-read
 ---
 
 ## Table of contents
@@ -745,7 +746,7 @@ The crux: **readers don't block writers, and vice versa**. This is the essence o
 | Rollback option | Auto-recovery after kill. Application's retry logic handles it |
 | Postmortem | Trace application code — **why** was the transaction long? External call inside the transaction? OSIV? |
 
-A common cause: **external API calls inside transactions** (the exact pattern from the [companion post — transaction-with-external-call pool-exhaustion measurement](/en/spring-transaction-external-api-pool-exhaustion)). Combine RR with that, and you get pool exhaustion **and** undo log explosion at once.
+A common cause: **external API calls inside transactions** (the exact pattern from the [companion post — transaction-with-external-call pool-exhaustion measurement](/en/posts/spring-transaction-external-api-pool-exhaustion/)). Combine RR with that, and you get pool exhaustion **and** undo log explosion at once.
 
 ### 11.2 Scenario 2 — Write skew occurs (the anomaly RR **did not** prevent)
 

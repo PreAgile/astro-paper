@@ -40,6 +40,15 @@ const {
 } = Astro.props;
 
 const canonicalHref = new URL(canonicalURL, SITE.website).href;
+// Overseas readers come first, so visitors with an unknown language get the English version when one exists.
+const unknownLanguageTarget = ["en", "ko"]
+  .map(locale => alternateLinks.find(({ lang }) => lang === locale))
+  .find(Boolean);
+const hreflangLinks = unknownLanguageTarget
+  ? alternateLinks.concat({ lang: "x-default", href: unknownLanguageTarget.href })
+  : alternateLinks;
+// The header renders inside this layout's slot, so the language toggle can link to the declared translation without client JS.
+Astro.locals.hreflangLinks = hreflangLinks;
 const socialImageURL = new URL(ogImage, SITE.website);
 const person = {
   "@type": "Person",
@@ -142,7 +151,7 @@ const structuredData =
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalHref} />
     {
-      alternateLinks.map(({ lang, href }) => (
+      hreflangLinks.map(({ lang, href }) => (
         <link rel="alternate" hreflang={lang} href={href} />
       ))
     }

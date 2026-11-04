@@ -11,6 +11,7 @@ tags:
   - observability
   - postgresql
 description: "From specialized table design for new platform integration to AI-driven design validation, index optimization, and partitioning strategies - A complete guide to enterprise-grade database design"
+translationKey: multi-platform-database-design-deep-dive
 ---
 
 ## Table of Contents

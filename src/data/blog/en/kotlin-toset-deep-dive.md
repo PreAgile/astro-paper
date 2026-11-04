@@ -11,6 +11,7 @@ tags:
   - JVM
   - Memory
 description: "A deep dive into Kotlin's toSet() method from JVM memory model to production environments. Analyzing standard library design decisions, memory overhead, GC impact, and practical guidelines for high-traffic systems."
+translationKey: kotlin-toset-deep-dive
 ---
 
 ## Table of Contents

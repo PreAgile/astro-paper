@@ -16,6 +16,7 @@ tags:
   - JVM Java Mastery
   - Observability
   - Troubleshooting
+translationKey: jvm-java-mastery-01-hikari-pool-thread-dump
 ---
 
 ## Table of contents

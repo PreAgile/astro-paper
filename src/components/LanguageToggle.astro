@@ -1,14 +1,23 @@
 ---
-import { languages, getLocaleFromUrl, getLocalizedUrl, type Locale } from "@/i18n/utils";
+import { languages, getLocaleFromUrl, type Locale } from "@/i18n/utils";
 
 const currentLocale = getLocaleFromUrl(Astro.url);
+const LOCALE_HOME: Record<Locale, string> = { ko: "/", en: "/en/" };
+const declaredTranslations = Astro.locals.hreflangLinks ?? [];
+
+// 경로만 바꾼 주소는 번역이 없는 페이지에서 404 가 나서, 페이지가 밝힌 번역이 없으면 그 언어의 홈으로 보낸다
+function toggleTarget(locale: Locale) {
+  if (locale === currentLocale) return Astro.url.pathname;
+  const translation = declaredTranslations.find(({ lang }) => lang === locale);
+  return translation ? new URL(translation.href).pathname : LOCALE_HOME[locale];
+}
 ---
 
 <div class="language-toggle flex items-center gap-1">
   {
     Object.entries(languages).map(([code, name]) => {
       const isActive = code === currentLocale;
-      const targetUrl = getLocalizedUrl(Astro.url, code as Locale);
+      const targetUrl = toggleTarget(code as Locale);
 
       return (
         <>
@@ -38,13 +47,16 @@ const currentLocale = getLocaleFromUrl(Astro.url);
 
 <script>
   function initLanguageToggle() {
-    const links = document.querySelectorAll(".language-toggle a[data-locale]");
+    const links = document.querySelectorAll<HTMLAnchorElement>(".language-toggle a[data-locale]");
 
     links.forEach(link => {
+      const locale = link.dataset.locale;
+      if (locale !== "ko" && locale !== "en") return;
       link.addEventListener("click", () => {
-        const locale = (link as HTMLAnchorElement).dataset.locale;
-        if (locale) {
-          localStorage.setItem("preferred-language", locale);
+        try {
+          localStorage.setItem("chosen-language", locale);
+        } catch {
+          // 저장이 막힌 브라우저에서도 링크 이동은 그대로 일어나야 한다
         }
       });
     });
@@ -52,6 +64,5 @@ const currentLocale = getLocaleFromUrl(Astro.url);
 
   initLanguageToggle();
 
-  // View Transitions 지원
   document.addEventListener("astro:after-swap", initLanguageToggle);
 </script>

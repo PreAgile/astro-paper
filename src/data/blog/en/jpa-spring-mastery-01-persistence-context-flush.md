@@ -13,6 +13,7 @@ tags:
   - Performance
   - Backend
 description: "How PersistenceContext sits on Fowler's Identity Map (PoEAA, 2002), how the four ActionQueue lists decide SQL emission order, what AutoFlush actually inspects right before a query, and how dirty checking's cost differs sharply between reflection and bytecode enhancement — decomposed line-by-line from Hibernate 6's DefaultFlushEventListener through Kakao Pay's readOnly + set_option (QPS +58%) report. The +0.4 ms baseline measured between raw JDBC (0.74 ms) and JPA variants (0.99–1.95 ms) is unpacked, and `readOnly`'s three-layer effect (Hibernate flush mode + Spring tx marker + MySQL Com_set_option round-trips) is taken apart line-by-line."
+translationKey: jpa-spring-mastery-01-persistence-context-flush
 ---
 
 ## Table of contents
@@ -637,7 +638,7 @@ Apply `readOnly = true`:
 
 ### 8.3 The derived-method-name p99 8.5 ms outlier
 
-In the [first round of W3 measurements](file:///Users/meyonsoo/Desktop/lemong/project/cj/commerce-comment-platform-be/docs/learning-notes/W3-jpa-vs-jdbc.md) the derived method name's p99 came in at **8.496 ms** — even after warmup, 5× the other variants.
+In the first round of W3 measurements the derived method name's p99 came in at **8.496 ms** — even after warmup, 5× the other variants.
 
 Likely contributors:
 - The method-name parser — turning `findTop20ByStateOrderByCreatedAtDesc` into tokens
@@ -735,10 +736,10 @@ Operational guidance:
 
 ### Author's own measurements
 
-- W3 EXP — [raw JDBC vs JPA 5 ways latency](file:///Users/meyonsoo/Desktop/lemong/project/cj/commerce-comment-platform-be/docs/learning-notes/W3-jpa-vs-jdbc.md)
-- This series, Article 7 — [Spring AOP self-invocation @Transactional proxy](file:///Users/meyonsoo/Desktop/lemong/project/cj/blog/src/data/blog/en/jpa-spring-mastery-07-aop-self-invocation.md)
-- This series, Article 8 — [Transaction split: Saga / Outbox / REQUIRES_NEW](file:///Users/meyonsoo/Desktop/lemong/project/cj/blog/src/data/blog/en/jpa-spring-mastery-08-tx-split-saga-outbox.md)
-- Single article — [MySQL credit-deduction lock comparison](file:///Users/meyonsoo/Desktop/lemong/project/cj/blog/src/data/blog/en/mysql-credit-concurrency-lock-comparison.md)
+- W3 EXP — raw JDBC vs JPA 5 ways latency
+- This series, Article 7 — [Spring AOP self-invocation @Transactional proxy](/en/posts/jpa-spring-mastery-07-aop-self-invocation/)
+- This series, Article 8 — [Transaction split: Saga / Outbox / REQUIRES_NEW](/en/posts/jpa-spring-mastery-08-tx-split-saga-outbox/)
+- Single article — [MySQL credit-deduction lock comparison](/en/posts/mysql-credit-concurrency-lock-comparison/)
 
 ### Future expansion (after EXP-13 in W4)
 

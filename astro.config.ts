@@ -23,14 +23,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // Translation pairs come from each page's hreflang; the sitemap's path-based pairing linked pages that are not translations.
       filter: page => SITE.showArchives || !page.endsWith("/archives"),
-      i18n: {
-        defaultLocale: "ko",
-        locales: {
-          ko: "ko-KR",
-          en: "en-US",
-        },
-      },
     }),
   ],
   markdown: {

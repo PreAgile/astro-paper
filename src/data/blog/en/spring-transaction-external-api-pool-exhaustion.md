@@ -16,6 +16,7 @@ tags:
   - Backend
   - Concurrency
   - Idempotency
+translationKey: spring-transaction-external-api-pool-exhaustion
 ---
 
 ## Table of contents
