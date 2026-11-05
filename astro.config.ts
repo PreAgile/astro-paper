@@ -9,6 +9,7 @@ import {
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeAsciiSlug } from "./src/utils/rehypeAsciiSlug";
 import { rehypeOpenExternalLinksInNewTab } from "./src/utils/rehypeOpenExternalLinksInNewTab";
+import { rehypeScrollWideTables } from "./src/utils/rehypeScrollWideTables";
 import { placeEnglishNotFoundPage } from "./src/utils/integrations/placeEnglishNotFoundPage";
 import { SITE } from "./src/config";
 
@@ -37,6 +38,7 @@ export default defineConfig({
       // + regenerate Table-of-contents `<details>` with matching anchor links.
       rehypeAsciiSlug,
       [rehypeOpenExternalLinksInNewTab, { siteUrl: SITE.website }],
+      rehypeScrollWideTables,
     ],
     shikiConfig: {
       // For more themes, visit https://shiki.style/themes

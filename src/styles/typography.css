@@ -5,6 +5,12 @@
   .app-prose {
     @apply prose;
 
+    /* Korean breaks between syllables by default, which splits words in narrow table cells. */
+    &:lang(ko) {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
     h1,
     h2,
     h3,
@@ -49,6 +55,20 @@
 
     figcaption {
       @apply opacity-75;
+    }
+
+    .table-scroll {
+      @apply overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+      /* Same as the typography table margin (2em of its 0.875em text), moved out so it still collapses with neighbours. */
+      margin-block: 1.75em;
+
+      table {
+        @apply my-0;
+      }
+    }
+
+    :is(h2, h3, h4, hr) + .table-scroll {
+      margin-top: 0;
     }
 
     table {
