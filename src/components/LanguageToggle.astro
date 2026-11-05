@@ -7,6 +7,7 @@ const declaredTranslations = Astro.locals.hreflangLinks ?? [];
 
 // 경로만 바꾼 주소는 번역이 없는 페이지에서 404 가 나서, 페이지가 밝힌 번역이 없으면 그 언어의 홈으로 보낸다
 function toggleTarget(locale: Locale) {
+  if (Astro.locals.isNotFoundPage) return LOCALE_HOME[locale];
   if (locale === currentLocale) return Astro.url.pathname;
   const translation = declaredTranslations.find(({ lang }) => lang === locale);
   return translation ? new URL(translation.href).pathname : LOCALE_HOME[locale];

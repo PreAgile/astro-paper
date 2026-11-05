@@ -9,6 +9,7 @@ import {
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeAsciiSlug } from "./src/utils/rehypeAsciiSlug";
 import { rehypeOpenExternalLinksInNewTab } from "./src/utils/rehypeOpenExternalLinksInNewTab";
+import { placeEnglishNotFoundPage } from "./src/utils/integrations/placeEnglishNotFoundPage";
 import { SITE } from "./src/config";
 
 // https://astro.build/config
@@ -24,8 +25,11 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Translation pairs come from each page's hreflang; the sitemap's path-based pairing linked pages that are not translations.
-      filter: page => SITE.showArchives || !page.endsWith("/archives"),
+      filter: page =>
+        !page.endsWith("/en/404/") &&
+        (SITE.showArchives || !page.endsWith("/archives")),
     }),
+    placeEnglishNotFoundPage(),
   ],
   markdown: {
     rehypePlugins: [

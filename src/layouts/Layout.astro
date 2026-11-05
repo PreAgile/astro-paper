@@ -23,6 +23,7 @@ type Props = {
   pageType?: "website" | "webpage" | "blogPosting" | "profile" | "collection";
   tags?: string[];
   alternateLinks?: Array<{ lang: string; href: string }>;
+  isNotFoundPage?: boolean;
 };
 
 const {
@@ -37,6 +38,7 @@ const {
   pageType = pubDatetime ? "blogPosting" : "webpage",
   tags = [],
   alternateLinks = [],
+  isNotFoundPage = false,
 } = Astro.props;
 
 const canonicalHref = new URL(canonicalURL, SITE.website).href;
@@ -49,6 +51,7 @@ const hreflangLinks = unknownLanguageTarget
   : alternateLinks;
 // The header renders inside this layout's slot, so the language toggle can link to the declared translation without client JS.
 Astro.locals.hreflangLinks = hreflangLinks;
+Astro.locals.isNotFoundPage = isNotFoundPage;
 const socialImageURL = new URL(ogImage, SITE.website);
 const person = {
   "@type": "Person",
@@ -149,7 +152,14 @@ const structuredData =
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonicalHref} />
+    {
+      // Cloudflare serves one 404 file for every missing address, so the build URL it was rendered at is not its address.
+      isNotFoundPage ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <link rel="canonical" href={canonicalHref} />
+      )
+    }
     {
       hreflangLinks.map(({ lang, href }) => (
         <link rel="alternate" hreflang={lang} href={href} />

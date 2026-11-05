@@ -15,6 +15,7 @@ export async function GET() {
     description:
       "Evidence-backed backend engineering: production incidents, architecture decisions, and reproducible experiments.",
     site: SITE.website,
+    customData: "<language>en-US</language>",
     items: sortedPosts.map(({ data, id, filePath }) => ({
       link: getPath(id, filePath),
       title: data.title,
