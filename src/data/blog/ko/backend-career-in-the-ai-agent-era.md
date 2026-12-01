@@ -4,6 +4,7 @@ pubDatetime: 2026-09-18T00:40:00.000Z
 title: "설계까지 AI가 한다면, 백엔드 개발자는 무엇을 쌓아야 할까"
 featured: false
 draft: false
+translationKey: backend-career-in-the-ai-agent-era
 tags:
   - Backend
   - AI

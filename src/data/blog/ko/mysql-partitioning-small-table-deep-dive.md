@@ -4,6 +4,7 @@ pubDatetime: 2026-01-22T11:00:00Z
 title: "작은 테이블에도 파티셔닝을 적용한 이유: DELETE 대신 DROP PARTITION으로 300배 빠른 아카이빙"
 featured: true
 draft: false
+translationKey: mysql-partitioning-small-table-deep-dive
 tags:
   - database-design
   - mysql

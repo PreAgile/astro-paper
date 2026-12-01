@@ -4,6 +4,7 @@ pubDatetime: 2026-01-10T10:00:00Z
 title: "Kotlin Coroutines 딥다이브: 내부 구조부터 프로덕션 패턴까지"
 featured: true
 draft: false
+translationKey: kotlin-coroutines-deepdive
 tags:
   - Kotlin
   - Coroutines

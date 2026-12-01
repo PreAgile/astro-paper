@@ -4,6 +4,7 @@ pubDatetime: 2026-01-23T10:00:00Z
 title: "INSTANT DDL인데 왜 timeout? - MySQL 메타데이터 잠금 실전 진단 가이드"
 featured: false
 draft: false
+translationKey: mysql-instant-ddl-mdl-troubleshooting
 tags:
   - mysql
   - aurora

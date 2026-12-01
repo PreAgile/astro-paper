@@ -4,6 +4,7 @@ pubDatetime: 2026-05-04T14:30:00.000Z
 title: "Aggregate boundary 를 *권한* 으로 강제 — 한 schema 에 5 user 분리 + cross-domain write 차단 7/7 실측"
 featured: true
 draft: false
+translationKey: mysql-schema-permission-aggregate-boundary
 tags:
   - MySQL
   - DDD

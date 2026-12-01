@@ -4,6 +4,7 @@ pubDatetime: 2026-05-03T22:00:00Z
 title: "프로덕션이 'Check failed: node->IsInUse()' 한 줄로 죽었습니다 (1) — V8 GlobalHandles 해부"
 featured: true
 draft: false
+translationKey: datadog-profiler-v8-crash-deep-dive-part1
 tags:
   - Node.js
   - V8

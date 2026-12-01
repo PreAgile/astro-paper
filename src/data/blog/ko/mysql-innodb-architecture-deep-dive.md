@@ -4,6 +4,7 @@ pubDatetime: 2026-01-08T10:00:00Z
 title: "MySQL InnoDB 아키텍처 이해: 엔진을 알아야 설계가 보인다"
 featured: true
 draft: false
+translationKey: mysql-innodb-architecture-deep-dive
 tags:
   - MySQL
   - InnoDB

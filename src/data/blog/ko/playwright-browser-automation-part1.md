@@ -4,6 +4,7 @@ pubDatetime: 2026-01-08T15:00:00Z
 title: "배달 플랫폼 스크래핑 대장정 Part 1: API에서 브라우저 자동화로"
 featured: true
 draft: false
+translationKey: playwright-browser-automation-part1
 tags:
   - Scraping
   - Playwright

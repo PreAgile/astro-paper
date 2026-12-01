@@ -3,6 +3,7 @@ title: "테스트 메타데이터는 왜 Map 하나로 끝나지 않았는가 �
 description: "Kotest에 type-safe test metadata API를 기여하며, 등록 시점의 가변성·실행 시점의 불변성·설정 계층의 우선순위를 어떻게 나눴는지 PR 리뷰와 코드로 설명합니다."
 pubDatetime: 2026-08-01T13:00:00+09:00
 draft: false
+translationKey: kotest-test-metadata-api-design
 tags:
   - Kotlin
   - Kotest

@@ -104,7 +104,7 @@ If a page holds 100 rows, then 10M rows = **100K pages**. Those 100K pages are w
 
 This is the **first principle** of index design: **disk seek count = tree height + leaf scan**. With an index hit, disk seeks = 3–4. With a full scan, disk seeks = 100K. That gap is the source of 1,000x–10,000x latency differences.
 
-→ Memory and logging aspects of InnoDB (buffer pool / redo log / undo log) are covered in [MySQL InnoDB Architecture Deep Dive](/posts/mysql-innodb-architecture-deep-dive/) (in Korean). This post sticks to **index structure**.
+→ Memory and logging aspects of InnoDB (buffer pool / redo log / undo log) are covered in [MySQL InnoDB Architecture Deep Dive](/en/posts/mysql-innodb-architecture-deep-dive/). This post sticks to **index structure**.
 
 ---
 
@@ -965,8 +965,8 @@ This is **post #1 of the RDB Mastery series** — the **internal index structure
 
 Companion posts:
 - [MySQL No-Offset Cursor Pagination — page-level measurements](/en/posts/mysql-no-offset-cursor-pagination/) (operational prescription matching Section 7~Section 8 of this post)
-- [B+tree Index and Page Split: UUIDs Are Killing Your INSERT](/posts/mysql-btree-index-page-split-deep-dive/) (in Korean) (page split mechanism on top of Section 1's page concept)
-- [MySQL InnoDB Architecture Deep Dive](/posts/mysql-innodb-architecture-deep-dive/) (in Korean) (this post = index angle / that post = buffer pool / log / undo angle)
+- [B+tree Index and Page Split: UUIDs Are Killing Your INSERT](/en/posts/mysql-btree-index-page-split-deep-dive/) (page split mechanism on top of Section 1's page concept)
+- [MySQL InnoDB Architecture Deep Dive](/en/posts/mysql-innodb-architecture-deep-dive/) (this post = index angle / that post = buffer pool / log / undo angle)
 
 ---
 

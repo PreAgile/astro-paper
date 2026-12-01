@@ -4,6 +4,7 @@ pubDatetime: 2026-01-22T10:00:00Z
 title: "N사 2FA 메타데이터 테이블 설계기: BIGINT vs UUID 선택부터 TypeORM GENERATED 컬럼 트러블슈팅까지"
 featured: true
 draft: false
+translationKey: naver-2fa-metadata-table-design-deep-dive
 tags:
   - database-design
   - mysql

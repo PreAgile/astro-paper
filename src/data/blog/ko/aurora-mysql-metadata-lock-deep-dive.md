@@ -4,6 +4,7 @@ pubDatetime: 2026-01-21T10:00:00Z
 title: "운영 중 ALTER TABLE 한 줄이 서비스를 마비시킨 이유 - MySQL 메타데이터 잠금의 모든 것"
 featured: true
 draft: false
+translationKey: aurora-mysql-metadata-lock-deep-dive
 tags:
   - mysql
   - aurora

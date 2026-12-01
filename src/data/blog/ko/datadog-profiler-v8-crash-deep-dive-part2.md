@@ -4,6 +4,7 @@ pubDatetime: 2026-05-03T22:30:00Z
 title: "프로덕션이 'Check failed: node->IsInUse()' 한 줄로 죽었습니다 (2) — Datadog 프로파일러가 V8 청소부와 race를 만든 자리"
 featured: true
 draft: false
+translationKey: datadog-profiler-v8-crash-deep-dive-part2
 tags:
   - Node.js
   - V8

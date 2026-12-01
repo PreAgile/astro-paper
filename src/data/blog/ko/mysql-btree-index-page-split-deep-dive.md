@@ -4,6 +4,7 @@ pubDatetime: 2026-01-09T10:00:00Z
 title: "B+tree 인덱스와 Page Split: UUID가 당신의 INSERT를 죽이고 있다"
 featured: true
 draft: false
+translationKey: mysql-btree-index-page-split-deep-dive
 tags:
   - MySQL
   - InnoDB
